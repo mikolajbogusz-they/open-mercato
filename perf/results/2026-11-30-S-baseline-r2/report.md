@@ -648,12 +648,12 @@ _No data._
 
 ## 7. Findings
 
-Draft from the round analysis of `r1` and `r2` (tier S, 1 VU, same snapshot, app `c6b7e7f81c`). Values are `r1` / `r2`. "Mechanism" marked *inferred* is not proven by a profile or an experiment. No issues were filed.
+Draft from the round analysis of `r1` and `r2` (tier S, 1 VU, same snapshot, app `c6b7e7f81c`). Values are `r1` / `r2`. "Mechanism" marked *inferred* is not proven by a profile or an experiment. Issues filed on 2026-12-01: [#11365](https://github.com/open-mercato/open-mercato/issues/11365) (finding 1) and [#11369](https://github.com/open-mercato/open-mercato/issues/11369) (finding 2); none for finding 3.
 
 ### 1. P1: `deals/map` fails and dominates request time, with a single user
 
 - **Evidence:**
-  - Page requests: p50 13.3 s / 12.9 s, p95 14.3 s / 14.0 s.
+  - Page requests: p50 13.2 s / 12.9 s, p95 14.3 s / 14.0 s.
   - HTTP 500 on 16 / 17 of 250 measured page requests (17 / 17 of 260 with warmup), logged as `DriverException: timeout exceeded when trying to connect`.
   - 49% of all measured request time in both runs.
   - Each page request returns 14,219 geocoded addresses from Postgres (3,696,940 rows over 260 calls; mean query time 113 ms / 105 ms).
@@ -666,7 +666,7 @@ Draft from the round analysis of `r1` and `r2` (tier S, 1 VU, same snapshot, app
 ### 2. P2: a people search with no match takes about 16 s
 
 - **Evidence:**
-  - `search.list:noHit`: p50 16.0 s / 16.7 s, p95 17.6 s / 18.0 s over 50 samples; 14% of all measured request time.
+  - `search.list:noHit`: p50 16.0 s / 16.7 s, p95 17.6 s / 18.1 s over 50 samples; 14% of all measured request time.
   - Two statements per request, a count and a list, over 52 calls each: count mean 8.5-10.2 s, list mean 6.7-7.6 s.
   - Slowest captured count (early in the run): 26.2 s / 24.6 s.
   - The plan scans all 37,500 people and runs correlated `search_tokens` subqueries per row, returning 0 rows.
@@ -692,7 +692,7 @@ Draft from the round analysis of `r1` and `r2` (tier S, 1 VU, same snapshot, app
 
 ### Not findings at 1 VU
 
-- Deal summary, stuck and needs-attention: p95 670-810 ms. The roughly 5 s seen in smoke happened under concurrency.
+- Deal summary, stuck and needs-attention: p95 675-808 ms. The roughly 5 s seen in smoke happened under concurrency.
 - Postgres: 0 deadlocks, 0 lock waits logged, 0 temp files; CPU peak under 0.8 core. CPU steal 0%.
 
 ### Run validity
