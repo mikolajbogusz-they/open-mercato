@@ -9,14 +9,19 @@ aborts (error rate > 20% for 2 min, or p95 > 30 s) stop a run.
 
 ## Status: what has and has not been tested
 
-> **No performance test has run on the target VPS yet. No tier — not S, not M — has been measured on the target hardware.**
->
-> The only runs so far are **Phase 2 local validation**: on 2026-11-26, the harness was exercised on one laptop.
-> k6, the app and monitoring shared that machine, with tier S data.
-> Their purpose was to prove the scripts, seeder, snapshot/restore, dashboards and reports work end to end.
-> The latencies in `results/2026-11-26-S-*-local/` are distorted by the shared laptop and are **not results for tier S**.
-> The Phase 2 report (`results/2026-11-26-phase2-local/report.md`) lists hypotheses those runs surfaced; each one still has to be measured on the VPS.
-> The VPS work (Phases 0, 1 and 3–10) is still to do, starting with tier S.
+| Tier S on `vps-8c16g` (2026-11-30) | State |
+|---|---|
+| Seed and snapshot | done |
+| Phase 4 smoke | **failed**: 10 of 727 requests returned 500 or 503 ([report](results/2026-11-30-S-smoke-smoke/report.md)) |
+| Phase 5 baseline, twice | done ([r1](results/2026-11-30-S-baseline-r1/report.md), [r2](results/2026-11-30-S-baseline-r2/report.md), [comparison](results/2026-11-30-S-baseline-r1-vs-r2.md)). 107 of 111 tags within 10% at p50, so the exit criterion is not strictly met |
+| Tier M, phases 6–10 | **not run** |
+
+Those runs used a laptop on Wi-Fi through a VPN exit node (the README asks for wired, no VPN), and both baseline reports are flagged "Network was noisy".
+
+**Phase 2 local validation** (2026-11-26) exercised the harness on one laptop.
+k6, the app and monitoring shared that machine, with tier S data.
+The latencies in `results/2026-11-26-S-*-local/` are distorted by the shared laptop and are **not results for tier S**.
+The Phase 2 report (`results/2026-11-26-phase2-local/report.md`) lists hypotheses those runs surfaced.
 
 ## Quickstart for a new tester (or the agent guiding them)
 

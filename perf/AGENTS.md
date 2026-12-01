@@ -5,9 +5,10 @@ Spec: `.ai/specs/2026-11-26-crm-performance-test-plan.md`.
 
 ## Current status (keep accurate)
 
-- **No VPS phase has run.** Tier S and tier M have **not** been measured on the target hardware (`vps-6c16g`).
-- The only results are the Phase 2 harness checks on a laptop (`results/2026-11-26-*-local`, `results/2026-11-26-phase2-local/report.md`). Never present them as tier S results, a baseline or "done" testing. They are hypotheses for the VPS rounds.
-- Setup: one SUT VPS (`vps-6c16g`, 6 vCPU / 16 GB / 80 GB fixed disk). k6 runs on the tester's laptop over the internet (no generator VPS). The app is tested as shipped (one app process). Tiers S and M are run one at a time. **L cannot run on this VPS.**
+- **Tier S on `vps-8c16g` (2026-11-30):** seeded and snapshotted; smoke **failed** (10 of 727 requests, `results/2026-11-30-S-smoke-smoke`); baseline run twice (`results/2026-11-30-S-baseline-r1` and `-r2`, findings in section 7).
+- **Not run:** tier M, and phases 6–9 (step, interference, stress, soak). No round report yet.
+- The laptop results (`results/2026-11-26-*-local`, `results/2026-11-26-phase2-local/report.md`) are harness checks. Never present them as tier results or a baseline.
+- Setup: one SUT VPS (`vps-8c16g`, 8 shared vCPU / 16 GB / 301 GB disk). k6 runs on the tester's laptop over the internet (no generator VPS). The 2026-11-30 runs used Wi-Fi through a VPN exit node, a deviation from the README. The app is tested as shipped (one app process). Tiers S and M are run one at a time. **L does not fit.**
 
 ## Guiding a tester
 
