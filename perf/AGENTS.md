@@ -6,9 +6,10 @@ Spec: `.ai/specs/2026-11-26-crm-performance-test-plan.md`.
 ## Current status (keep accurate)
 
 - **Tier S on `vps-8c16g` (2026-11-30):** seeded and snapshotted; smoke **failed** (10 of 727 requests, `results/2026-11-30-S-smoke-smoke`); baseline run twice (`results/2026-11-30-S-baseline-r1` and `-r2`, findings in section 7).
-- **Not run:** tier M, and phases 6–9 (step, interference, stress, soak). No round report yet.
+- **Tier M on `vps-8c16g` (2026-12-01):** seeded and snapshotted; smoke **failed** on `c6b7e7f81c` (9 of 515, `results/2026-12-01-M-smoke-smoke`). A preview build with unmerged #11439 and #11434 passed smoke and ran the baseline twice (`results/2026-12-01-M-*fixes*`).
+- **Not run:** the tier M baseline without those fixes, and phases 6–9 (step, interference, stress, soak). No round report yet.
 - The laptop results (`results/2026-11-26-*-local`, `results/2026-11-26-phase2-local/report.md`) are harness checks. Never present them as tier results or a baseline.
-- Setup: one SUT VPS (`vps-8c16g`, 8 shared vCPU / 16 GB / 301 GB disk). k6 runs on the tester's laptop over the internet (no generator VPS). The 2026-11-30 runs used Wi-Fi through a VPN exit node, a deviation from the README. The app is tested as shipped (one app process). Tiers S and M are run one at a time. **L does not fit.**
+- Setup: one SUT VPS (`vps-8c16g`, 8 shared vCPU / 16 GB / 301 GB disk). k6 runs on the tester's laptop over the internet (no generator VPS). The 2026-11-30 and 2026-12-01 runs used Wi-Fi through a VPN exit node, a deviation from the README. The app is tested as shipped (one app process). Tiers S and M are run one at a time. **L does not fit.**
 
 ## Guiding a tester
 

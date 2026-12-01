@@ -14,9 +14,16 @@ aborts (error rate > 20% for 2 min, or p95 > 30 s) stop a run.
 | Seed and snapshot | done |
 | Phase 4 smoke | **failed**: 10 of 727 requests returned 500 or 503 ([report](results/2026-11-30-S-smoke-smoke/report.md)) |
 | Phase 5 baseline, twice | done ([r1](results/2026-11-30-S-baseline-r1/report.md), [r2](results/2026-11-30-S-baseline-r2/report.md), [comparison](results/2026-11-30-S-baseline-r1-vs-r2.md)). 107 of 111 tags within 10% at p50, so the exit criterion is not strictly met |
-| Tier M, phases 6–10 | **not run** |
 
-Those runs used a laptop on Wi-Fi through a VPN exit node (the README asks for wired, no VPN), and both baseline reports are flagged "Network was noisy".
+| Tier M on `vps-8c16g` (2026-12-01) | State |
+|---|---|
+| Seed and snapshot | done |
+| Phase 4 smoke, `c6b7e7f81c` | **failed**: 9 of 515 requests ([report](results/2026-12-01-M-smoke-smoke/report.md)) |
+| Phase 4 smoke, preview build with unmerged #11439 and #11434 | passed: 0 of 791 ([report](results/2026-12-01-M-smoke-fixes/report.md)) |
+| Phase 5 baseline twice, preview build | done ([r1](results/2026-12-01-M-baseline-fixes-r1/report.md), [r2](results/2026-12-01-M-baseline-fixes-r2/report.md), [comparison](results/2026-12-01-M-baseline-fixes-r1-vs-r2.md)). 106 of 111 tags within 10% at p50, so the exit criterion is not strictly met |
+| Phase 5 baseline without the fixes, phases 6–10 | **not run** |
+
+The tier S and tier M runs used a laptop on Wi-Fi through a VPN exit node (the README asks for wired, no VPN), and all baseline reports are flagged "Network was noisy".
 
 **Phase 2 local validation** (2026-11-26) exercised the harness on one laptop.
 k6, the app and monitoring shared that machine, with tier S data.
