@@ -579,7 +579,7 @@ Preview build `dd4ef26bde`: `c6b7e7f81c` plus the non-merge commits of [#11439](
 
 - **Evidence:** in both runs the first no-match search, during warmup, got no response within 60 s. On the server its count took 84 s / 89 s and its list 96 s / 101 s, with correlated `search_tokens` subqueries in the plan. The next no-match search, about a minute later, took 0.14 s / 0.12 s; the 50 measured ones had a p50 of 108 ms / 104 ms. The preview smoke run, also started after a restore, had no slow one (4 of 4 under 140 ms).
 - **Code:** `resolveListSearchEntityIds` in `packages/core/src/modules/customers/api/utils.ts` (#11434) returns `null`, which selects the text filter, in several cases.
-- **Cause:** not established. No `Search token probe failed` warning appears in the SUT log of `r2`; the `r1` log was not available for that check.
+- **Cause:** not established. No `Search token probe failed` warning appears in the SUT app log of `r1` or `r2`.
 
 ### 2. P2: some common-term searches take 16-21 s
 
