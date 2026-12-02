@@ -46,6 +46,27 @@ Other open questions: the calendar month p50 of 5.7 s in the main smoke (against
 | Stress | `2026-12-02-M-stress-main-stress`, `2026-12-02-M-stress-main-stress-gentle` |
 | Soak | `2026-12-02-M-soak-main-soak` |
 
+## Remaining gaps in this round
+
+1. Recovery after overload was not evaluated: both stress runs aborted before the recovery window. Needs a stress profile that holds about 25–30 VUs, then drops.
+2. The `browser` scenario was not run on the VPS, so there are no Web Vitals (LCP, INP, CLS) for tier S or M.
+3. Every report is flagged "Network was noisy" (laptop on Wi-Fi through a VPN exit node). A rerun from a wired laptop or a generator VPS would make comparisons more reliable.
+4. Optional: a disk benchmark (the VPS disk is a non-rotational QEMU virtual disk; the physical medium and its speed are unknown), and a soak at the knee (30 VUs) instead of half of it.
+
+## Retest plan after the fixes
+
+Each run starts with `perf/bin/perf restore --tier M` and is compared with `perf/bin/perf compare` against the matching main baseline (`2026-12-01-M-baseline-main-r1` and `-r2`), from the same generator location. Run the baseline twice (r1, r2) when the fix changes more than one tag.
+
+| Issue | Rerun | What should change | Target in the issue |
+|---|---|---|---|
+| #11482 no-match gate | First no-match People and Companies search on a fresh restore with no prior write (manual request, then a baseline) | First request about 0.1–1 s instead of 84–144 s | under 1 s |
+| #11485 deal queries | Baseline, then a soak (or the shorter mixed run) and the pg_stat_statements table | The `customer_interactions` and stage-transition statements drop; `deals.list:summary`, `deals.list:list`, `heavy.deals.summary:*` and `heavy.deals.map` p95 fall | statements under about 20 ms mean |
+| #11484 search outliers | Baseline | `search.list:common` p95 (now 18–22 s), `search.global:query` p95 (now 6.3 s) | under 2 s and under 3 s |
+| #11486 encrypted sorts | Baseline | `heavy.encrypted.sort:*` p95 (now 10.5 s people, 6 s deals) | people by name under 1 s; sort order unchanged |
+| #11483 single process | Step (then stress with recovery, then a soak at the knee) | Saturation and error knee above about 30 VUs; event loop delay and the `shell:*` tail in the soak | step reaches 50 VUs before saturation |
+
+Order: #11482, #11485, #11484 and #11486 can be checked on baselines in any order. The step and soak reruns for #11483 only show a change once #11486 is fixed (the sorts are the suspected stall source, inferred), so run them last. Record the build SHA of each fix in the run, and keep one run per phase unless the result is borderline.
+
 ## Not done
 
 A tier M baseline on main before #11434; a recovery measurement; any run with k6 on a wired connection or a generator VPS; a run with more than one app process (the finding 1 limit was not tested against horizontal scaling).
