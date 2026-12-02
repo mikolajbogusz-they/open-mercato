@@ -24,6 +24,16 @@ Written 2026-12-02. Scope: smoke and baseline on tier S; smoke, baselines, step,
 
 Other open questions: the calendar month p50 of 5.7 s in the main smoke (against about 0.5 s in baselines) has no established cause; the failing writes in the soak (0.3–1.8%) were not classified by status code.
 
+## Issues filed (2026-12-02)
+
+| Finding | Issue |
+|---|---|
+| 1 Single-process saturation | #11483 |
+| 2 Encrypted sorts | #11486 |
+| 3 Search outliers | #11484 |
+| 4 No-match gate | #11482 |
+| 5 Deal queries | #11485 |
+
 ## Runs
 
 | Phase | Run |

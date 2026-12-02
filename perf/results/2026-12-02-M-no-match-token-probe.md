@@ -1,6 +1,6 @@
 # Tier M: why the first no-match search per run is slow
 
-Date 2026-12-02, tier M snapshot `M-47fc68d2-202612011313`, build `e485d91c7a` (performance branch, `main` at `f7e65e5fe1`, and [#11434](https://github.com/open-mercato/open-mercato/pull/11434) at `56f4455b9d`; that PR was merged afterwards as `108985f0c9` on top of `f7e65e5fe1`). Ad-hoc experiment with a short script that logs in with the perf users and calls `GET /api/customers/people?page=1&pageSize=20&search=<term>`, the same request as `search.list:noHit`. It is not a load run and has no report of its own. No issues were filed.
+Date 2026-12-02, tier M snapshot `M-47fc68d2-202612011313`, build `e485d91c7a` (performance branch, `main` at `f7e65e5fe1`, and [#11434](https://github.com/open-mercato/open-mercato/pull/11434) at `56f4455b9d`; that PR was merged afterwards as `108985f0c9` on top of `f7e65e5fe1`). Ad-hoc experiment with a short script that logs in with the perf users and calls `GET /api/customers/people?page=1&pageSize=20&search=<term>`, the same request as `search.list:noHit`. It is not a load run and has no report of its own. The finding was filed afterwards as #11482.
 
 ## Result
 
