@@ -495,15 +495,16 @@ Build `e485d91c7a` (branch `perf/m-main-preview`, on the SUT and the tester's la
 | `heavy.deals.map:page` | 13.2 s / 12.9 s | 853 ms / 805 ms | 836 ms / 885 ms |
 | `search.list:noHit` | 16.0 s / 16.7 s | 108 ms / 104 ms | 103 ms / 104 ms |
 
+- The no-match rows above describe the state after the first write of the run; before it, a no-match search still took the slow path (finding 1).
 - 0 errors in 8,800 measured requests in each run. Deals map p95 1.09 s / 1.12 s; no-match p95 119 ms / 117 ms over 50 samples (maximum 216 ms / 126 ms).
 - The smoke run on this build (`../2026-12-01-M-smoke-main-smoke`) had 0 errors in 790 requests.
 - Read p95 over the step: 432 ms / 436 ms.
 
-### 1. P2: one no-match search per baseline run still took the slow fallback
+### 1. P2: the no-match fix only works after the first write; before it, a no-match search takes 88-143 s
 
-- **Evidence:** in both runs the first no-match search, during warmup about 20 s after the run started, got no response within 60 s. On the server its People count took 88.1 s / 87.8 s and its list query 99.6 s / 95.0 s, with correlated `search_tokens` subqueries in the plan. In `r1`, the three `search_tokens` token lookups logged before it took 0.8-1.7 s each and the last ended about 1 s before the count began, on the same database connection. Every later no-match search was fast. The same pattern occurred in both baselines of the earlier preview build (4 of 4 baseline runs); the smoke runs on tier M (4 no-match searches each) had none.
-- **Code:** `resolveListSearchEntityIds` in `packages/core/src/modules/customers/api/utils.ts` returns `null`, which selects the text filter, in several cases.
-- **Cause:** not established. No `Search token probe failed` warning appears in the SUT app log of `r1` or `r2`. The k6 catalog has a single no-match term, so the term does not differ between the slow and fast requests.
+- **Evidence:** in both runs the first no-match search, during warmup about 20 s after the run started, got no response within 60 s. On the server its People count took 88.1 s / 87.8 s and its list query 99.6 s / 95.0 s, with correlated `search_tokens` subqueries in the plan. Every later no-match search was fast. The same occurred in all 4 baseline runs of the two tier M builds; the smoke runs had none.
+- **Cause (established by a separate experiment, `../2026-12-02-M-no-match-token-probe.md`):** #11434 skips the text filter only when `search_tokens` has rows of the entity type `customers:customer_entity` in the user's organizations (`hasSearchTokensInListScope`, `packages/core/src/modules/customers/api/utils.ts`). The seeded tier M data has none. After one person is created the rows exist and new no-match terms take about 120 ms; before it each new term took 130-143 s on a fresh app. The warmup search runs before the first write journey, the measured ones after it.
+- **Consequence for these numbers:** the no-match p50 above describes the state after the first write.
 
 ### 2. P2: some common-term searches take 17-22 s
 
