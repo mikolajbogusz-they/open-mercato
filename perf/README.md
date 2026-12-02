@@ -21,7 +21,11 @@ aborts (error rate > 20% for 2 min, or p95 > 30 s) stop a run.
 | Phase 4 smoke, `c6b7e7f81c` | **failed**: 9 of 515 requests ([report](results/2026-12-01-M-smoke-smoke/report.md)) |
 | Phase 4 smoke, preview build with unmerged #11439 and #11434 | passed: 0 of 791 ([report](results/2026-12-01-M-smoke-fixes/report.md)) |
 | Phase 5 baseline twice, preview build | done ([r1](results/2026-12-01-M-baseline-fixes-r1/report.md), [r2](results/2026-12-01-M-baseline-fixes-r2/report.md), [comparison](results/2026-12-01-M-baseline-fixes-r1-vs-r2.md)). 106 of 111 tags within 10% at p50, so the exit criterion is not strictly met |
-| Phase 5 baseline without the fixes, phases 6–10 | **not run** |
+| Phase 4 smoke and Phase 5 baselines twice on main + #11434 (`e485d91c7a`) | done ([smoke](results/2026-12-01-M-smoke-main-smoke/report.md), [r1](results/2026-12-01-M-baseline-main-r1/report.md), [r2](results/2026-12-01-M-baseline-main-r2/report.md), [comparison](results/2026-12-01-M-baseline-main-r1-vs-r2.md)) |
+| Phases 6–9 on main + #11434 | done: [step](results/2026-12-01-M-step-main-step/report.md) (saturates at about 25–30 VUs, aborted near 42), [interference](results/2026-12-02-M-interference-main-intf/report.md), [stress](results/2026-12-02-M-stress-main-stress/report.md) and [gentle](results/2026-12-02-M-stress-main-stress-gentle/report.md) (both aborted before recovery), [soak](results/2026-12-02-M-soak-main-soak/report.md) (4 h at 15 VUs, no leak) |
+| Experiment: probe profile entity types | [baseline](results/2026-12-02-M-baseline-probefix-r1/report.md), [note](results/2026-12-02-M-no-match-token-probe.md) |
+| Phase 10 round report | [round 1](results/2026-12-02-round-1/report.md) |
+| Not run | baseline on main without #11434; recovery after overload |
 
 The tier S and tier M runs used a laptop on Wi-Fi through a VPN exit node (the README asks for wired, no VPN), and all baseline reports are flagged "Network was noisy".
 

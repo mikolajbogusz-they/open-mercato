@@ -34,3 +34,7 @@ The fix in #11434 skips the slow text filter only when `search_tokens` holds row
 - The Companies list: same code and same `listEntityType`, not measured.
 - A fix. Probing the entity types that the token lookup actually queries is a direction, *not tested*.
 - The seed: the tier S and tier M seeds do not create these rows, so a fresh snapshot always starts in the slow state.
+
+## Validation of the profile-entity probe (experimental, not for a PR)
+
+Build `f4c614f677` (branch `perf/m-main-probefix`, local only) changes the `listEntityType` of the People list to `customer_person_profile` and of the Companies list to `customer_company_profile`. On a fresh tier M restore with no write: first People no-match search 0.71 s (unpatched: 130 s), Companies 2.7 s, later ones about 0.12 s. Baseline `2026-12-02-M-baseline-probefix-r1`: `search.list:noHit` p50 106 ms, p95 207 ms, max 278 ms, 0 errors in 8,800 requests; other endpoints unchanged. This confirms the cause. Whether this is the right fix (for example indexing `customer_entity` instead) is for the module owner; the patch only shows that the probe target is the gap.

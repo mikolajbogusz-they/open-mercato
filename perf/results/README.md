@@ -12,6 +12,6 @@ One folder per run: `<YYYY-MM-DD>-<tier>-<scenario>-<label>/`, created by `perf/
 Rules:
 
 - Commit `run.json`, `report.md` and `report.json` only; review them for secrets first.
-- Runs marked `local-validation` are harness checks on a laptop, never baseline numbers. The `2026-11-26-S-*-local` folders are such checks. The first VPS runs are the `2026-11-30-S-*` folders (tier S on `vps-8c16g`); the `2026-12-01-M-*` folders are tier M, and those labelled `fixes` ran a preview build with unmerged fixes. See `perf/README.md` → Status for what passed.
+- Runs marked `local-validation` are harness checks on a laptop, never baseline numbers. The `2026-11-26-S-*-local` folders are such checks. The first VPS runs are the `2026-11-30-S-*` folders (tier S on `vps-8c16g`); the `2026-12-01-M-*` folders are tier M, and those labelled `fixes` ran a preview build with unmerged fixes. The `main` labels ran main plus #11434; `probefix` ran an experimental local build. The round report is `2026-12-02-round-1/report.md`. See `perf/README.md` → Status for what passed.
 - Round reports go to `<YYYY-MM-DD>-round-<n>/report.md` with ranked findings (`file:line`, mechanism, P1/P2/P3).
 - Compare runs with `perf/bin/perf compare <a> <b>`; it refuses incomparable runs unless `--force`.
